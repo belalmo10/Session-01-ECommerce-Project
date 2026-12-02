@@ -1,4 +1,5 @@
 
+using E_Commerce.Application;
 using E_Commerce.Infrastructure;
 
 namespace E_Commerce.API
@@ -16,7 +17,7 @@ namespace E_Commerce.API
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.AddInfrastructureServices(builder.Configuration);
-
+            builder.Services.AddApplicationService();
             var app = builder.Build();
 
             await app.SeedAndMigrateAsync();
@@ -31,7 +32,6 @@ namespace E_Commerce.API
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 

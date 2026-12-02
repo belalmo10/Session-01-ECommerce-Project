@@ -1,0 +1,16 @@
+﻿using E_Commerce.Application.Contracts;
+using E_Commerce.Application.Services;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace E_Commerce.Application
+{
+    public static class ApplicationServiceRegistration
+    {
+        public static IServiceCollection AddApplicationService(this IServiceCollection services)
+        {
+            services.AddAutoMapper(c => { } , typeof(ApplicationServiceRegistration).Assembly);
+            services.AddScoped<IProductService , ProductService>();
+            return services;
+        }
+    }
+}
