@@ -1,5 +1,8 @@
-﻿namespace E_Commerce.Application.Common.Enum
+﻿using System.Text.Json.Serialization;
+
+namespace E_Commerce.Application.Common.Enum
 {
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum ErrorType
     {
         Failure = 0,
